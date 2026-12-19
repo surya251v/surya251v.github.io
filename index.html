@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vangala Suryanarayana resume</title>
+<meta name="claude:search" content="An interactive resume for a .NET technical lead. Visitors click a career timeline, filter projects by technology and read what was done on each. White page with a green header band, Space Grotesk headings and a horizontal timeline of employers. Also called an online CV or portfolio page.">
+<meta name="description" content="Vangala Suryanarayana, .NET Technical Lead: 16+ years of C#, .NET, Azure, Angular and SQL Server delivery for healthcare, insurance and compliance platforms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f3ee);--mute:light-dark(#545862,#9fb3a9);--g:#00a862;--gd:light-dark(#007a47,#3ad38e);--mist:light-dark(#eafaf2,#0f2219);--line:light-dark(#dfe5e2,#1f3a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:20px}
+h3{font-size:20px;font-weight:500}
+a{color:var(--gd)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px)}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--mist)}
+.hero{background:var(--g);color:#04140c}
+.hero a{color:#04140c}
+.hero h1{font-size:clamp(36px,5.5vw,52px)}
+.role{font:500 clamp(18px,2.2vw,22px)/1.3 "Space Grotesk",sans-serif;margin:10px 0 18px}
+.sum{max-width:68ch;font-size:17px;margin:0 0 20px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid #04140c}
+.btn.solid{background:#04140c;color:#fff!important}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0;margin-top:30px;border-top:2px solid #04140c}
+.figs div{padding:14px 16px 0 0}
+.figs b{display:block;font:700 clamp(30px,4vw,44px)/1 "Space Grotesk",sans-serif}
+.figs span{font-size:14px}
+/* timeline */
+.tl{margin-top:8px}
+.yrs{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:6px}
+.track{position:relative;height:auto}
+.row{position:relative;height:52px;margin-bottom:6px}
+.bar{position:absolute;top:0;height:100%;border:0;border-radius:8px;background:var(--mist);color:var(--ink);text-align:left;padding:6px 10px;font:600 14px/1.2 Inter,sans-serif;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;outline-offset:2px}
+.bar small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.bar.on{background:var(--g);color:#04140c}.bar.on small{color:#04140c}
+.bar:focus-visible{outline:3px solid var(--gd)}
+.hint{font-size:14px;color:var(--mute);margin:4px 0 0}
+/* filter */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.jobs{display:grid;gap:14px}
+.job{border-top:2px solid var(--line);padding-top:16px;transition:opacity .2s}
+.job.dim{opacity:.28}
+.job.hl{border-top-color:var(--g)}
+.jh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.co{font-size:14px;color:var(--mute);font-weight:600}
+.dt{font-size:14px;color:var(--mute);white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tags span{font-size:13px;padding:3px 9px;border-radius:6px;background:var(--mist)}
+.tags span.m{background:var(--g);color:#04140c}
+.did{margin:4px 0 8px;padding-left:20px}
+.did li{margin-bottom:6px;max-width:80ch}
+.count{font-size:15px;color:var(--mute);margin:-8px 0 16px}
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px 40px}
+.sk h3{margin-bottom:8px}
+.sk p{margin:0;color:var(--mute)}
+.alt{background:var(--mist)}
+.ai{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px}
+.ai article{background:var(--bg);border-radius:14px;padding:22px}
+.ai .tag{font-size:13px;color:var(--mute);margin:6px 0 10px}
+.ai ul{padding-left:20px;margin:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
+.cols ul{padding-left:20px;margin:0}
+.cols li{margin-bottom:6px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.job{transition:none}}
+@media print{nav,.chips,.hint,.tl{display:none}.job.dim{opacity:1}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+<a href="#career">Career</a><a href="#experience">Experience</a><a href="#ai">AI work</a><a href="#skills">Skills</a><a href="#education">Education</a>
+</div></nav>
+
+<header class="hero band"><div class="wrap">
+<h1>Vangala Suryanarayana</h1>
+<p class="role">.NET Technical Lead · Full Stack &amp; Azure · AI-Enabled Engineering</p>
+<p class="sum">IIT Roorkee (M.Tech) engineer with 16+ years building, modernising and supporting enterprise .NET applications for healthcare, insurance, pharmaceutical distribution and compliance clients. I own solution design, database performance and CI/CD delivery, and lead Agile teams of up to 15 developers. Based in Hyderabad, India.</p>
+<div class="links">
+<a class="btn solid" href="https://www.linkedin.com/in/suryanarayana-vangala">LinkedIn</a>
+<a class="btn" href="https://github.com/surya251v">GitHub</a>
+<a class="btn" href="https://github.com/surya251v/AIQuoteAgent">AI Quote Agent</a>
+</div>
+<div class="figs">
+<div><b>16+</b><span>years in .NET</span></div>
+<div><b>15</b><span>largest team led</span></div>
+<div><b>6</b><span>companies</span></div>
+<div><b>M.Tech</b><span>IIT Roorkee</span></div>
+</div>
+</div></header>
+
+<section id="career" class="band"><div class="wrap">
+<h2>Career at a glance</h2>
+<div class="tl">
+<div class="yrs" id="yrs"></div>
+<div class="track" id="track"></div>
+<p class="hint">Click a company to see its projects below.</p>
+</div>
+</div></section>
+
+<section id="experience" class="band alt"><div class="wrap">
+<h2>Experience</h2>
+<div class="chips" id="chips" role="group" aria-label="Filter by technology"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="jobs" id="jobs"></div>
+</div></section>
+
+<section id="ai" class="band"><div class="wrap">
+<h2>AI-enabled engineering</h2>
+<p class="sum">I use Claude and GitHub Copilot across requirements, design, coding, debugging and documentation, with human review of every change, and follow Spec-Driven Development (spec, design, tasks, implementation, review). The two projects below are self-directed prototypes.</p>
+<div class="ai alt" style="padding:22px;border-radius:18px">
+<article>
+<h3><a href="https://github.com/surya251v/AIQuoteAgent">AI Quote Agent</a></h3>
+<p class="tag">.NET Web API · OllamaSharp · Ollama · Llama 3.2 · Google Gemini</p>
+<ul>
+<li>Built a .NET API and web front end that generates quotes through an LLM, starting with Gemini and then switching to a locally hosted Llama 3.2 served by Ollama.</li>
+<li>Integrated the local model with OllamaSharp and compared cloud-hosted against local (private, zero-cost) deployment.</li>
+</ul>
+</article>
+<article>
+<h3>Smart Employee Onboarding</h3>
+<p class="tag">.NET · Spec-Driven Development · AI-assisted requirements and design</p>
+<ul>
+<li>Wrote a structured BRD and functional requirements before any code, then implemented against the specification.</li>
+<li>Covers employee ID generation and validation, rehire handling, role-based access control, business rules and approval workflows.</li>
+</ul>
+</article>
+</div>
+</div></section>
+
+<section id="skills" class="band alt"><div class="wrap">
+<h2>Technical skills</h2>
+<div class="sk" id="sk"></div>
+</div></section>
+
+<section id="education" class="band"><div class="wrap">
+<h2>Education, leadership and domains</h2>
+<div class="cols">
+<div><h3>Education</h3><ul>
+<li><b>M.Tech, Electronics &amp; Computer Science</b><br>IIT Roorkee, 2008 to 2010</li>
+<li><b>B.Tech, Electrical &amp; Electronics Engineering</b><br>JNTU Hyderabad, 2004 to 2008</li></ul>
+<h3 style="margin-top:20px">Certifications</h3><ul>
+<li>Microsoft AZ-900: Azure Fundamentals</li>
+<li>Microsoft 70-488: SharePoint 2013 Core Solutions</li>
+<li>Microsoft 70-489: SharePoint 2013 Advanced Solutions</li></ul></div>
+<div><h3>Leadership</h3><ul>
+<li>Agile and Scrum delivery</li><li>Estimation and sprint planning</li><li>Code reviews and mentoring</li><li>Product Owner and architect collaboration</li><li>Production support and root-cause analysis</li></ul></div>
+<div><h3>Domains</h3><ul>
+<li>Healthcare claims (HIPAA, EDI 837)</li><li>Insurance and benefits</li><li>Pharmaceutical distribution</li><li>Employment eligibility (I-9)</li><li>Revenue recognition</li></ul></div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">Vangala Suryanarayana · Hyderabad, India · <a href="https://www.linkedin.com/in/suryanarayana-vangala">linkedin.com/in/suryanarayana-vangala</a></div></footer>
+
+<script>
+{
+const NOW=2026+11/12;
+const cos=[
+{id:"numentica",n:"Numentica Consulting Group",t:".NET Full Stack Lead Developer",a:2026+6/12,b:NOW,d:"Jul 2026 to present"},
+{id:"apexon",n:"Apexon",t:"Technical Lead",a:2023+1/12,b:2026+6/12,d:"Feb 2023 to Jul 2026"},
+{id:"osi",n:"OSI Digital",t:"Microsoft Full Stack Developer / Technical Lead",a:2017+2/12,b:2023+1/12,d:"Mar 2017 to Feb 2023"},
+{id:"winwire",n:"Winwire Technologies",t:"Senior Software Engineer",a:2014+6/12,b:2017+2/12,d:"Jul 2014 to Feb 2017"},
+{id:"neudesic",n:"Neudesic",t:"Consultant",a:2013+6/12,b:2014+6/12,d:"Jul 2013 to Jun 2014"},
+{id:"nagarro",n:"Nagarro",t:"Software Engineer",a:2010+7/12,b:2013+6/12,d:"Aug 2010 to Jun 2013"}];
+const jobs=[
+{c:"numentica",p:"Experian: I-9 Employment Eligibility Application",d:"Jul 2026 to present",k:["ASP.NET MVC","C#","jQuery","SQL Server","Hangfire","Azure DevOps","AI-assisted dev"],l:["As a hands-on individual contributor, develop and enhance the I-9 processing application: analyse requirements, run impact analysis on the existing codebase and deliver enhancements and new features.","Work with Product Owners and Solution Architects to refine requirements and shape technical solutions that meet business and compliance goals.","Design and optimise components, Hangfire background jobs and SQL queries for performance, maintainability and reliability.","Troubleshoot, run root-cause analysis and deliver fixes and production support; manage code, branching and work items in Azure DevOps.","Document Revenue Recognition requirements: data fields, calculations, business rules and workflows, and walk engineering and QA through them.","Apply AI-assisted and specification-driven practices (Claude, GitHub Copilot) to requirements analysis, documentation, code understanding and debugging."]},
+{c:"apexon",p:"Knipper: Healthcare and Pharmaceutical Distribution Platform",d:"Mar 2023 to Apr 2026",k:[".NET 8",".NET 6","ASP.NET MVC","Angular","C#","Dapper","SQL Server","Cosmos DB","SSIS","SSRS","Azure DevOps","Azure"],l:["Technical lead for a team of 5 developers on new design-phase development while supporting the existing application estate; built Angular UI components and .NET 6/8 back-end services.","Designed databases and dynamic stored procedures with server-side paging, integrated through Dapper; improved performance through indexing, query tuning and code optimisation.","Hosted applications on IIS and Azure through CI/CD pipelines, working with DevOps and infrastructure teams.","Estimated and set SLAs for Jira work items, ran Agile ceremonies, and defined database design and development standards for the team."]},
+{c:"osi",p:"CIMI 3.0: Healthcare Claims Management Platform",d:"Aug 2021 to Feb 2023",k:[".NET 6","ASP.NET MVC","React","Redux","Dapper","SQL Server","Cosmos DB","Azure Functions","Azure","SSIS","SSRS","Azure DevOps"],l:["Led a team of 15 developers: split and assigned tickets, set SLAs, reviewed code and guided sprints and retrospectives.","Built queue-triggered Azure Functions with Serilog logging, and a .NET 6 service using task parallelism to push files to Azure file storage daily.","Built a scheduled .NET 6 TIFF-to-PDF conversion service and a reusable Dapper data-access library used across modules.","Developed React UI with hooks, Redux and Storybook; worked on YAML pipelines in Azure DevOps and tuned SQL with indexes and dynamic stored procedures."]},
+{c:"osi",p:"CIMI Desktop / Online: Healthcare Administration System",d:"Aug 2019 to Jul 2021",k:["ASP.NET MVC","WPF","Angular","Dapper","SQL Server","SSIS","SSRS"],l:["As technical lead for a 15-member team, delivered features and production fixes across Eligibility, Providers, Claims and Billing for a system with millions of records.","Configured HIPAA claim master data and ran scheduled batch processing of EDI 837 claim files and bills.","Built SSIS packages for financial Excel reports and SSRS business reports; optimised queries and database performance."]},
+{c:"osi",p:"KeyHealth: Insurance and Benefits Platform",d:"Aug 2018 to Jul 2019",k:["ASP.NET MVC","Entity Framework","Dapper","SQL Server","Azure"],l:["Led a 5-member team across two migration projects; delivered production fixes and customer enhancements in Agile sprints.","Designed schemas and complex stored procedures, functions and triggers; hosted applications on IIS and Azure through CI/CD."]},
+{c:"osi",p:"Naandi: Clinical Data Capture (EDC) Application",d:"Mar 2018 to Aug 2018",k:["ASP.NET MVC","Angular","Entity Framework","SQL Server"],l:["Built MVC views, routing, filters and caching, RDLC billing reports and EF data access; worked with business analysts on CRF documents.","Applied design patterns, SOLID principles and code reviews; published reusable NuGet packages to Azure Artifacts."]},
+{c:"osi",p:"IWS: Enterprise WPF Desktop Application",d:"Mar 2017 to Feb 2018",k:["WPF","SQL Server"],l:["Built MVVM charting screens and port communication, improved responsiveness with caching, and applied SOLID principles and code reviews."]},
+{c:"winwire",p:"Emcore, Winnovate and Brocade Intranet Migration",d:"Aug 2014 to Feb 2017",k:["SharePoint","ASP.NET Web Forms","SQL Server"],l:["SharePoint, Office 365 and ASP.NET Web Forms development, requirements gathering with business analysts, defect triage and root-cause analysis, SQL Server objects, and knowledge-base documentation for support teams."]},
+{c:"neudesic",p:"ACS-Gigya and PricewaterhouseCoopers internet site",d:"Aug 2013 to Jul 2014",k:["SharePoint","ASP.NET Web Forms","SQL Server"],l:["Integrated the Gigya third-party authentication provider with SharePoint; built ASP.NET Web Forms screens and SQL Server stored procedures, views, triggers and indexes."]},
+{c:"nagarro",p:"My-Lutron and Lutron Globalization",d:"Aug 2010 to Jun 2013",k:["ASP.NET Web Forms","SQL Server","SharePoint"],l:["ASP.NET Web Forms, ADO.NET and SQL Server development for a global product website; SharePoint 2007 to 2010 migration."]}];
+const filters=["All","Azure",".NET 8","Angular","React","SQL Server","Cosmos DB","Dapper","Hangfire","Azure Functions","SSIS","SharePoint","AI-assisted dev"];
+const skills=[
+["Back end",".NET 8 / 6 · .NET Core · C# · ASP.NET Core MVC · Web API · REST · Microservices · Entity Framework · Dapper · LINQ · Hangfire"],
+["Front end","Angular 16 / 19 · React · Redux · RxJS · TypeScript · JavaScript · jQuery · HTML5 / CSS3 · Bootstrap"],
+["Azure and DevOps","Azure Functions · Service Bus and Queues · Azure Storage · Application Insights · Azure DevOps · YAML CI/CD · IIS · Git"],
+["Data","SQL Server · T-SQL · Query tuning · Cosmos DB · MongoDB · Oracle · DB2 · SSIS · SSRS"],
+["Architecture","Clean Architecture · SOLID · Dependency Injection · Repository and Factory · Microservices"],
+["AI and LLM","Claude · GitHub Copilot · Spec-Driven Development · AI-DLC · Ollama · Llama 3.2 · Gemini · OllamaSharp · RAG concepts"],
+["Also","ABP Framework · Blazor · WPF · WCF · Web Forms · SharePoint"]];
+const $=i=>document.getElementById(i);
+const S=2010,E=NOW,pct=v=>(v-S)/(E-S)*100;
+let sel="All",co=null;
+$("yrs").innerHTML=[2010,2014,2018,2022,2026].map(y=>`<span>${y}</span>`).join("");
+$("track").innerHTML=cos.slice().reverse().map(c=>`<div class="row"><button class="bar" id="b-${c.id}" data-c="${c.id}" style="left:${pct(c.a)}%;width:${Math.max(pct(c.b)-pct(c.a),9)}%;${pct(c.a)>80?'left:auto;right:0':''}" title="${c.n}, ${c.d}">${c.n}<small>${c.d}</small></button></div>`).join("");
+$("chips").innerHTML=filters.map(f=>`<button class="chip" id="f-${f.replace(/\W/g,'')}" data-f="${f}" aria-pressed="${f==='All'}">${f}</button>`).join("");
+$("sk").innerHTML=skills.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+const name=id=>cos.find(c=>c.id===id);
+$("jobs").innerHTML=jobs.map((j,i)=>{const c=name(j.c);return `<article class="job" id="j${i}" data-c="${j.c}"><div class="jh"><h3>${j.p}</h3><span class="dt">${j.d}</span></div><div class="co">${c.n} · ${c.t}</div><div class="tags">${j.k.map(k=>`<span data-k="${k}">${k}</span>`).join("")}</div><ul class="did">${j.l.map(x=>`<li>${x}</li>`).join("")}</ul></article>`}).join("");
+function draw(){
+ let n=0;
+ jobs.forEach((j,i)=>{const el=$("j"+i);const okF=sel==="All"||j.k.includes(sel);const okC=!co||j.c===co;const on=okF&&okC;if(on)n++;el.classList.toggle("dim",!on);el.classList.toggle("hl",on&&(sel!=="All"||co));el.querySelectorAll(".tags span").forEach(s=>s.classList.toggle("m",s.dataset.k===sel));});
+ document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===sel));
+ document.querySelectorAll(".bar").forEach(b=>{b.classList.toggle("on",co?b.dataset.c===co:jobs.some(j=>j.c===b.dataset.c&&(sel==="All"||j.k.includes(sel))));b.setAttribute("aria-pressed",b.dataset.c===co)});
+ const parts=[];if(sel!=="All")parts.push(sel);if(co)parts.push(name(co).n);
+ $("count").textContent=parts.length?`${n} of ${jobs.length} projects match ${parts.join(" at ")}. Click again to clear.`:`${jobs.length} projects across ${cos.length} companies. Pick a technology to see where I used it.`;
+}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;sel=b.dataset.f===sel?"All":b.dataset.f;draw();});
+$("track").addEventListener("click",e=>{const b=e.target.closest(".bar");if(!b)return;co=co===b.dataset.c?null:b.dataset.c;draw();if(co){const f=document.querySelector(`.job[data-c="${co}"]`);$("experience").scrollIntoView();}});
+draw();
+}
+</script>
+</body>
+</html>
